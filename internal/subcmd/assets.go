@@ -78,14 +78,14 @@ func VaultEncrypt(
 	if doAES256 {
 		payload, err = cryption.AES256Encrypt(AES256Key, payload)
 		if err != nil {
-			return nil, fmt.Errorf("AES256 encrypt error, maybe wrong password:\n> %v", err)
+			return nil, fmt.Errorf("AES256 encrypt error, maybe wrong password:\n> %w", err)
 		}
 	}
 
 	if doX509 {
 		payload, err = cryption.X509AES256Encrypt(X509PublicKey, payload)
 		if err != nil {
-			return nil, fmt.Errorf("x509 encrypt error:\n> %v", err)
+			return nil, fmt.Errorf("x509 encrypt error:\n> %w", err)
 		}
 	}
 
@@ -107,14 +107,14 @@ func VaultDecrypt(
 	if doX509 {
 		payload, err = cryption.X509AES256Decrypt(X509PrivateKey, payload)
 		if err != nil {
-			return nil, fmt.Errorf("x509 decrypt error:\n> %v", err)
+			return nil, fmt.Errorf("x509 decrypt error:\n> %w", err)
 		}
 	}
 
 	if doAES256 {
 		payload, err = cryption.AES256Decrypt(AES256Key, payload)
 		if err != nil {
-			return nil, fmt.Errorf("AES256 decrypt error, maybe wrong password:\n> %v", err)
+			return nil, fmt.Errorf("AES256 decrypt error, maybe wrong password:\n> %w", err)
 		}
 	}
 
