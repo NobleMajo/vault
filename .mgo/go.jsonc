@@ -8,9 +8,9 @@
   },
   "scripts": {
     "fmt": "# Format all Go packages\ngo fmt ./...",
-    "docker": "# Run a shell in the dev container\ndocker rm -f \"dev-$MGO_SHORTNAME\" >/dev/null 2>&1 || true\ndocker compose run -P --rm -it --build --service-ports --name \"dev-$MGO_SHORTNAME\" -e INIT_CMD=bash local",
-    "docker-dev": "# Run the app in the dev container with air hot reload\ndocker rm -f \"dev-$MGO_SHORTNAME\" >/dev/null 2>&1 || true\ndocker compose run --rm -it --build --service-ports --name \"dev-$MGO_SHORTNAME\" local",
-    "docker-deploy": "# Run the deploy image in a fresh container\ndocker rm -f \"dev-$MGO_SHORTNAME\" >/dev/null 2>&1 || true\ndocker compose run --rm -it --build --service-ports --name \"dev-$MGO_SHORTNAME\" deploy",
-    "docker-clean": "# Remove compose containers, the dev container and dangling images\ndocker compose down --remove-orphans >/dev/null 2>&1 || true\ndocker rm -f \"dev-$MGO_SHORTNAME\" >/dev/null 2>&1 || true\ndocker image prune -f",
+    "docker": "# Run a shell in the dev container\ntouch .env\ndocker rm -f \"dev-$MGO_SHORTNAME\" >/dev/null 2>&1 || true\ndocker compose run -P --rm -it --build --service-ports --name \"dev-$MGO_SHORTNAME\" -e INIT_CMD=bash local",
+    "docker-dev": "# Run the app in the dev container with air hot reload\ntouch .env\ndocker rm -f \"dev-$MGO_SHORTNAME\" >/dev/null 2>&1 || true\ndocker compose run --rm -it --build --service-ports --name \"dev-$MGO_SHORTNAME\" local",
+    "docker-deploy": "# Run the deploy image in a fresh container\ntouch .env\ndocker rm -f \"dev-$MGO_SHORTNAME\" >/dev/null 2>&1 || true\ndocker compose run --rm -it --build --service-ports --name \"dev-$MGO_SHORTNAME\" deploy",
+    "docker-clean": "# Remove compose containers, the dev container and dangling images\ntouch .env\ndocker compose down --remove-orphans >/dev/null 2>&1 || true\ndocker rm -f \"dev-$MGO_SHORTNAME\" >/dev/null 2>&1 || true\ndocker image prune -f",
   },
 }
