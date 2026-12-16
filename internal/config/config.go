@@ -283,7 +283,7 @@ func ParseConfig(
 	}
 
 	if appConfig.SubCommand == "" {
-		rootCmd.Help()
+		_ = rootCmd.Help()
 		os.Exit(0)
 	}
 
