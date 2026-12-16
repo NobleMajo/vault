@@ -54,11 +54,11 @@ func generateHMAC(key, data []byte) []byte {
 
 func verifyHMAC(key, data, mac []byte) bool {
 	if key == nil ||
-	len(key) == 0 ||
-	data == nil ||
-	len(data) == 0 ||
-	mac == nil ||
-	len(mac) == 0 {
+		len(key) == 0 ||
+		data == nil ||
+		len(data) == 0 ||
+		mac == nil ||
+		len(mac) == 0 {
 		return false
 	}
 	expectedMAC := generateHMAC(key, data)
@@ -66,7 +66,6 @@ func verifyHMAC(key, data, mac []byte) bool {
 }
 
 // RandomByteArray returns a byte slice of length `length` that is randomly generated.
-//
 func RandomByteArray(length int) ([]byte, error) {
 	randomBytes := make([]byte, length)
 	_, err := rand.Read(randomBytes)
@@ -88,7 +87,7 @@ func RandomByteArray(length int) ([]byte, error) {
 func AES256Encrypt(key []byte, plainPayload []byte) ([]byte, error) {
 	if key == nil {
 		return nil, errors.New("nil key")
-	}else if len(key) == 0 {
+	} else if len(key) == 0 {
 		return nil, errors.New("empty key")
 	} else if plainPayload == nil {
 		return nil, errors.New("nil plain payload")
@@ -117,6 +116,7 @@ func AES256Encrypt(key []byte, plainPayload []byte) ([]byte, error) {
 	if _, err := io.ReadFull(rand.Reader, iv); err != nil {
 		return nil, err
 	}
+	// nolint:staticcheck
 	stream := cipher.NewCFBEncrypter(block, iv)
 	stream.XORKeyStream(cipherText[aes.BlockSize:], plainPayload)
 
@@ -145,7 +145,7 @@ func AES256Encrypt(key []byte, plainPayload []byte) ([]byte, error) {
 func AES256Decrypt(key []byte, cipherPayload []byte) ([]byte, error) {
 	if key == nil {
 		return nil, errors.New("nil key")
-	}else if len(key) == 0 {
+	} else if len(key) == 0 {
 		return nil, errors.New("empty key")
 	} else if cipherPayload == nil {
 		return nil, errors.New("nil cipher text")
@@ -180,7 +180,7 @@ func AES256Decrypt(key []byte, cipherPayload []byte) ([]byte, error) {
 	}
 	iv := cipherPayload[:aes.BlockSize]
 	cipherPayload = cipherPayload[aes.BlockSize:]
-	stream := cipher.NewCFBDecrypter(block, iv)
+	stream := cipher.NewCFBDecrypter(block, iv) // #nosec SA1019
 	stream.XORKeyStream(cipherPayload, cipherPayload)
 
 	return cipherPayload, nil
@@ -190,7 +190,7 @@ func AES256Decrypt(key []byte, cipherPayload []byte) ([]byte, error) {
 // Generates a random byte array with the maximum encryption length technically permitted by the public key.
 // Then uses this random byte array to encrypt the payload via aes encryption and returns the encrypted playload (cipher payload) as well as the X509 encrypted random byte array.
 // The cipher payload is a concatenation of a X509 encrypted random byte array and the aes encrypted payload.
-// 
+//
 // Even if a symmetric aes encryption is used internally, the actual procedure must be regarded as asymmetric because only the private key can decrypt the random byte array, which is the only one that can decrypt the playload via aes.
 func X509AES256Encrypt(publicKey *rsa.PublicKey, plainPayload []byte) ([]byte, error) {
 	if len(plainPayload) == 0 {
@@ -226,9 +226,9 @@ func X509AES256Decrypt(privateKey *rsa.PrivateKey, cipherPayload []byte) ([]byte
 		return nil, errors.New("nil private key")
 	} else if cipherPayload == nil {
 		return nil, errors.New("nil cipher payload")
-	}else 	if len(cipherPayload) == 0 {
+	} else if len(cipherPayload) == 0 {
 		return nil, errors.New("empty cipher payload")
-	}  
+	}
 
 	keySize := privateKey.Size()
 	encryptedKey := cipherPayload[:keySize]
@@ -284,7 +284,7 @@ func X509ChunkDecrypt(privateKey *rsa.PrivateKey, cipherPayload []byte) ([]byte,
 		return nil, errors.New("nil private key")
 	} else if cipherPayload == nil {
 		return nil, errors.New("nil cipher payload")
-	} else 	if len(cipherPayload) == 0 {
+	} else if len(cipherPayload) == 0 {
 		return nil, errors.New("empty cipher payload")
 	}
 
