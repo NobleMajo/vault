@@ -199,8 +199,8 @@ cd vault
 Build the vault binary from source code:
 
 ```sh
-make build
-./vault
+mgo build
+./bin/vault
 ```
 
 </details>
@@ -211,10 +211,10 @@ make build
 
 ###### _For this section go is required, check out the [install go guide](#install-go)._
 
-This part is work in progress, I want to use 'AIR' as auto-reload tool:
+Run the app with auto-reload:
 
 ```sh
-make dev #WIP
+mgo watch start
 ```
 
 ## Install go

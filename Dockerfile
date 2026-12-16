@@ -18,7 +18,10 @@ ENTRYPOINT air
 ### BASE DEPLOY
 FROM base AS base-deploy
 COPY . .
-RUN make build
+RUN get() { sed -n "s/^ *\"$1\": *\"\([^\"]*\)\".*/\1/p" .mgo/go.jsonc; } \
+	&& go build -buildvcs=false -o /app/appbin \
+		-ldflags "-X main.Version=$(get version) -X main.Commit=$(git rev-parse --short HEAD 2>/dev/null || echo no-commit) -X main.DisplayName=$(get displayname) -X main.ShortName=$(get shortname)" \
+		.
 
 ### DEPLOY
 FROM ubuntu:latest AS deploy
@@ -34,6 +37,6 @@ WORKDIR /app
 USER 1000:1000
 
 COPY --from=base-deploy --chown=1000:1000 \
-	/app/bin /usr/local/bin/appbin
+	/app/appbin /usr/local/bin/appbin
 
 CMD ["appbin"]

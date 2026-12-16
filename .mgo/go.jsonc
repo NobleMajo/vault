@@ -1,0 +1,16 @@
+{
+  "displayname": "Vault",
+  "shortname": "vault",
+  "version": "1.5.3",
+  "main": ".",
+  "buildargs": {
+    "*": "-X main.Version=$MGO_RELEASE -X main.Commit=$MGO_COMMIT -X main.DisplayName=$MGO_DISPLAYNAME -X main.ShortName=$MGO_SHORTNAME",
+  },
+  "scripts": {
+    "fmt": "# Format all Go packages\ngo fmt ./...",
+    "docker": "# Run a shell in the dev container\ndocker rm -f \"dev-$MGO_SHORTNAME\" >/dev/null 2>&1 || true\ndocker compose run -P --rm -it --build --service-ports --name \"dev-$MGO_SHORTNAME\" -e INIT_CMD=bash local",
+    "docker-dev": "# Run the app in the dev container with air hot reload\ndocker rm -f \"dev-$MGO_SHORTNAME\" >/dev/null 2>&1 || true\ndocker compose run --rm -it --build --service-ports --name \"dev-$MGO_SHORTNAME\" local",
+    "docker-deploy": "# Run the deploy image in a fresh container\ndocker rm -f \"dev-$MGO_SHORTNAME\" >/dev/null 2>&1 || true\ndocker compose run --rm -it --build --service-ports --name \"dev-$MGO_SHORTNAME\" deploy",
+    "docker-clean": "# Remove compose containers, the dev container and dangling images\ndocker compose down --remove-orphans >/dev/null 2>&1 || true\ndocker rm -f \"dev-$MGO_SHORTNAME\" >/dev/null 2>&1 || true\ndocker image prune -f",
+  },
+}

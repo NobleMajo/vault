@@ -6,7 +6,7 @@ on:
     paths:
       - "**.go"
       - "go.*"
-      - "Makefile"
+      - ".mgo/**"
 
 permissions:
   contents: write
@@ -24,7 +24,7 @@ jobs:
           go-version: stable
 
       - name: Test
-        run: make test
+        run: go test -failfast -timeout=5m ./...
 
       - name: Build
-        run: make build
+        run: go build ./...

@@ -1,6 +1,6 @@
 tmp_dir = "tmp"
 
 [build]
-  cmd = "make -s init"
-  bin = "bin"
+  cmd = "go build -o tmp/air/app ."
+  bin = "tmp/air/app"
   exclude_dir = ["tmp", "data", ".store", "context", "bin", "vendor", ".git"]

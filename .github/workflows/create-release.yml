@@ -3,7 +3,7 @@ name: Create release on version bump
 on:
   push:
     branches: [main]
-    paths: ['.env.project']
+    paths: ['.mgo/go.jsonc']
 
 permissions:
   contents: write
@@ -21,9 +21,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          set -a
-          source .env.project
-          set +a
+          PROJECT_VERSION=$(sed -n 's/^ *"version": *"\([^"]*\)".*/\1/p' .mgo/go.jsonc)
 
           TAG="v${PROJECT_VERSION}"
 
