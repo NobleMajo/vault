@@ -10,7 +10,7 @@ import (
 func RemoveTmpSafeFile(path string) {
 	dir, file := filepath.Split(path)
 
-	RemoveFile(dir + ".tmp_" + file)
+	_ = RemoveFile(dir + ".tmp_" + file)
 }
 
 func SafeWriteFile(path string, content string, mode fs.FileMode) error {
