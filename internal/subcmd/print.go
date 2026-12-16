@@ -43,7 +43,7 @@ func PrintOperation(
 	}
 
 	if appConfig.CleanPrint {
-		fmt.Println(plainText)
+		fmt.Println(string(plainText))
 	} else {
 		fmt.Println(
 			"### Vault Content:\n\n" +
